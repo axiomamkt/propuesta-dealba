@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta Comercial — Dealba × Axioma</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ax-blue: #2F6BFF;
+  --ax-night: #1D1F27;
+  --ax-white: #F9FAFF;
+  --ax-gray: #4B5563;
+  --ax-night2: #23263A;
+  --ax-night3: #14161E;
+  --ax-blue-dim: rgba(47,107,255,0.10);
+  --ax-blue-mid: rgba(47,107,255,0.18);
+  --ax-border: rgba(249,250,255,0.08);
+  --ax-border-blue: rgba(47,107,255,0.30);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ax-night);
+  color:var(--ax-white);
+  font-family:'Montserrat',sans-serif;
+  font-size:15px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ─── PATTERN BACKGROUND ─── */
+.pattern-bg{
+  background-image:
+    repeating-linear-gradient(
+      -55deg,
+      transparent,
+      transparent 38px,
+      rgba(47,107,255,0.06) 38px,
+      rgba(47,107,255,0.06) 39px
+    );
+}
+
+/* ─── LAYOUT ─── */
+.container{max-width:860px;margin:0 auto;padding:0 32px}
+.page-break{height:1px;background:var(--ax-border);margin:0}
+
+/* ─── COVER ─── */
+.cover{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:56px 0 48px;
+  position:relative;overflow:hidden;
+}
+.cover::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 30%, rgba(47,107,255,0.13) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 10% 80%, rgba(47,107,255,0.07) 0%, transparent 60%);
+  pointer-events:none;
+}
+.cover-top{display:flex;justify-content:space-between;align-items:flex-start}
+.logo-mark{display:flex;align-items:center;gap:12px}
+.logo-svg{width:36px;height:36px;flex-shrink:0}
+.logo-text{display:flex;flex-direction:column;line-height:1.1}
+.logo-name{font-size:18px;font-weight:800;letter-spacing:.12em;color:var(--ax-white)}
+.logo-sub{font-size:9px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ax-gray)}
+.cover-label{
+  font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ax-blue);border:1px solid var(--ax-border-blue);
+  padding:6px 14px;border-radius:2px;
+}
+.cover-hero{padding:40px 0 0}
+.cover-kicker{
+  font-size:10px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--ax-blue);margin-bottom:24px;display:flex;align-items:center;gap:10px;
+}
+.cover-kicker::after{content:'';flex:1;height:1px;background:var(--ax-border-blue)}
+.cover-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(52px,8vw,88px);
+  line-height:.95;letter-spacing:.02em;
+  color:var(--ax-white);margin-bottom:8px;
+}
+.cover-title span{color:var(--ax-blue)}
+.cover-subtitle{
+  font-size:15px;font-weight:500;color:var(--ax-gray);
+  max-width:480px;margin-top:20px;line-height:1.6;
+}
+.cover-bottom{
+  display:grid;grid-template-columns:1fr auto;align-items:end;gap:32px;
+  margin-top:60px;
+}
+.cover-meta{display:flex;flex-direction:column;gap:6px}
+.meta-row{display:flex;gap:24px;flex-wrap:wrap}
+.meta-item{display:flex;flex-direction:column}
+.meta-label{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ax-gray)}
+.meta-val{font-size:13px;font-weight:600;color:var(--ax-white)}
+.cover-badge{
+  background:var(--ax-blue);
+  color:var(--ax-white);
+  padding:16px 24px;font-size:13px;font-weight:700;
+  letter-spacing:.06em;text-align:center;
+  border-radius:2px;white-space:nowrap;
+}
+.cover-badge span{display:block;font-size:22px;font-weight:900;letter-spacing:0}
+
+/* ─── SECTION WRAPPER ─── */
+.section{padding:72px 0 56px}
+.section-alt{background:var(--ax-night2)}
+.section-kicker{
+  font-size:9px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--ax-blue);margin-bottom:16px;display:flex;align-items:center;gap:10px;
+}
+.section-kicker::after{content:'';flex:1;height:1px;background:var(--ax-border-blue)}
+.section-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(34px,5vw,52px);
+  line-height:1;letter-spacing:.02em;
+  color:var(--ax-white);margin-bottom:12px;
+}
+.section-title span{color:var(--ax-blue)}
+.section-lead{font-size:15px;color:var(--ax-gray);max-width:580px;line-height:1.7;margin-bottom:40px}
+
+/* ─── DIAGNOSTICO GRID ─── */
+.diag-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--ax-border)}
+.diag-card{
+  background:var(--ax-night);padding:24px 28px;
+  border-left:4px solid transparent;
+  transition:border-color .2s;
+}
+.diag-card.red{border-left-color:#E24B4A}
+.diag-card.amber{border-left-color:#EF9F27}
+.diag-card.blue{border-left-color:var(--ax-blue)}
+.diag-card.green{border-left-color:#639922}
+.diag-sev{
+  font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  margin-bottom:8px;
+}
+.diag-sev.red{color:#E24B4A}
+.diag-sev.amber{color:#EF9F27}
+.diag-sev.blue{color:var(--ax-blue)}
+.diag-sev.green{color:#639922}
+.diag-title{font-size:13px;font-weight:700;color:var(--ax-white);margin-bottom:6px}
+.diag-desc{font-size:12px;color:var(--ax-gray);line-height:1.65}
+
+/* ─── PROPUESTA ALCANCE ─── */
+.alcance-list{display:flex;flex-direction:column;gap:0;border:1px solid var(--ax-border)}
+.alcance-item{
+  display:grid;grid-template-columns:32px 1fr auto;
+  align-items:start;gap:20px;padding:28px 32px;
+  border-bottom:1px solid var(--ax-border);
+  position:relative;
+}
+.alcance-item:last-child{border-bottom:none}
+.alcance-num{
+  font-family:'Bebas Neue',sans-serif;font-size:32px;
+  color:var(--ax-blue);line-height:1;margin-top:2px;
+}
+.alcance-body{}
+.alcance-title{font-size:14px;font-weight:700;color:var(--ax-white);margin-bottom:4px}
+.alcance-desc{font-size:12px;color:var(--ax-gray);line-height:1.65}
+.alcance-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{
+  font-size:10px;font-weight:700;letter-spacing:.08em;
+  padding:3px 9px;border:1px solid var(--ax-border-blue);
+  color:var(--ax-blue);border-radius:2px;
+}
+.alcance-price{
+  text-align:right;flex-shrink:0;
+}
+.price-val{font-size:22px;font-weight:900;color:var(--ax-blue);white-space:nowrap}
+.price-label{font-size:10px;color:var(--ax-gray);text-align:right}
+
+/* ─── INVERSION TOTAL ─── */
+.inversion-block{
+  background:var(--ax-night3);
+  border:1px solid var(--ax-border-blue);
+  padding:40px 40px;margin-top:2px;
+}
+.inv-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border:1px solid var(--ax-border);margin-top:32px}
+.inv-cell{
+  padding:24px 28px;border-right:1px solid var(--ax-border);text-align:center;
+}
+.inv-cell:last-child{border-right:none}
+.inv-label{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--ax-gray);margin-bottom:8px}
+.inv-val{font-size:28px;font-weight:900;color:var(--ax-white)}
+.inv-val span{font-size:14px;font-weight:600;color:var(--ax-blue)}
+.inv-sub{font-size:11px;color:var(--ax-gray);margin-top:4px}
+.inv-note{
+  margin-top:24px;padding:16px 20px;
+  background:var(--ax-blue-dim);
+  border-left:3px solid var(--ax-blue);
+  font-size:12px;color:var(--ax-gray);line-height:1.65;
+}
+
+/* ─── OPP CARDS ─── */
+.opp-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--ax-border)}
+.opp-card{background:var(--ax-night);padding:28px 32px}
+.opp-icon{font-size:20px;margin-bottom:12px;color:var(--ax-blue)}
+.opp-title{font-size:13px;font-weight:700;color:var(--ax-white);margin-bottom:6px}
+.opp-desc{font-size:12px;color:var(--ax-gray);line-height:1.65}
+.opp-badge{
+  display:inline-block;margin-top:10px;
+  font-size:10px;font-weight:700;
+  background:var(--ax-blue-dim);color:var(--ax-blue);
+  padding:3px 10px;border-radius:2px;letter-spacing:.06em;
+}
+
+/* ─── CASO EXITO ─── */
+.caso-block{
+  background:linear-gradient(135deg,var(--ax-night2) 0%,var(--ax-night3) 100%);
+  border:1px solid var(--ax-border);
+  padding:48px;position:relative;overflow:hidden;
+}
+.caso-block::before{
+  content:'ZULLY';
+  position:absolute;right:-20px;top:-10px;
+  font-family:'Bebas Neue',sans-serif;font-size:160px;
+  color:rgba(47,107,255,0.05);line-height:1;pointer-events:none;
+  letter-spacing:-.02em;
+}
+.caso-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+  margin:32px 0;
+}
+.caso-stat{}
+.caso-num{font-size:28px;font-weight:900;color:var(--ax-blue);line-height:1}
+.caso-desc{font-size:11px;color:var(--ax-gray);margin-top:4px;line-height:1.4}
+.caso-quote{
+  border-left:3px solid var(--ax-blue);
+  padding:16px 20px;
+  font-size:14px;font-weight:600;
+  color:var(--ax-white);
+  font-style:italic;
+  background:var(--ax-blue-dim);
+  margin-top:24px;
+}
+
+/* ─── PROCESO ─── */
+.proceso-list{display:flex;flex-direction:column;gap:2px}
+.proceso-item{
+  display:grid;grid-template-columns:80px 1fr;
+  gap:0;background:var(--ax-night);
+  border:1px solid var(--ax-border);
+  border-top:none;
+}
+.proceso-item:first-child{border-top:1px solid var(--ax-border)}
+.proceso-week{
+  background:var(--ax-blue);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:20px 16px;text-align:center;
+}
+.week-label{font-size:9px;font-weight:700;letter-spacing:.15em;color:rgba(249,250,255,.7)}
+.week-num{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--ax-white);line-height:1}
+.proceso-content{padding:20px 28px}
+.proceso-title{font-size:13px;font-weight:700;color:var(--ax-white);margin-bottom:4px}
+.proceso-desc{font-size:12px;color:var(--ax-gray);line-height:1.6}
+.proceso-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.proceso-tag{
+  font-size:10px;font-weight:600;padding:2px 8px;
+  background:var(--ax-blue-dim);color:var(--ax-blue);border-radius:2px;
+}
+
+/* ─── SEM BLOCK ─── */
+.sem-block{
+  background:var(--ax-night2);
+  border:1px solid var(--ax-border);
+  padding:40px;margin-top:2px;
+}
+.sem-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--ax-border);margin-top:24px}
+.sem-card{background:var(--ax-night);padding:24px 28px}
+.sem-title{font-size:13px;font-weight:700;color:var(--ax-white);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.sem-title::before{content:'';width:8px;height:8px;background:var(--ax-blue);border-radius:50%;flex-shrink:0}
+.sem-desc{font-size:12px;color:var(--ax-gray);line-height:1.65}
+
+/* ─── CIERRE ─── */
+.cierre{
+  background:var(--ax-night3);
+  min-height:50vh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:80px 0;
+  position:relative;overflow:hidden;
+}
+.cierre::after{
+  content:'';position:absolute;right:-100px;top:-80px;
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(47,107,255,.12) 0%,transparent 70%);
+  pointer-events:none;
+}
+.cierre-cta{
+  display:inline-flex;align-items:center;gap:12px;
+  background:var(--ax-blue);color:var(--ax-white);
+  padding:16px 32px;font-size:14px;font-weight:700;
+  letter-spacing:.06em;border:none;cursor:pointer;
+  margin-top:32px;border-radius:2px;
+  text-decoration:none;
+}
+.cierre-cta:hover{opacity:.9}
+.divider-blue{height:3px;background:var(--ax-blue);width:48px;margin:16px 0 24px}
+
+/* ─── UTILS ─── */
+.text-blue{color:var(--ax-blue)}
+.text-gray{color:var(--ax-gray)}
+.fw-900{font-weight:900}
+.mt-8{margin-top:8px}
+.mt-16{margin-top:16px}
+.mt-24{margin-top:24px}
+.mt-32{margin-top:32px}
+.mb-24{margin-bottom:24px}
+
+/* ─── PRINT ─── */
+@media print{
+  .cover{min-height:auto;padding:40px 0}
+  body{background:#fff;color:#1D1F27}
+  .section-alt{background:#f4f5f7}
+}
+</style>
+</head>
+<body class="pattern-bg">
+
+<!-- ══════════════════════════════════
+     PORTADA
+══════════════════════════════════ -->
+<div class="cover">
+  <div class="container">
+    <div class="cover-top">
+      <div class="logo-mark">
+        <svg class="logo-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="4,32 14,4 20,4 10,32" fill="#2F6BFF"/>
+          <polygon points="16,32 26,4 32,4 22,32" fill="#F9FAFF" opacity=".9"/>
+          <polygon points="8,20 28,20 30,26 6,26" fill="#F9FAFF" opacity=".55"/>
+        </svg>
+        <div class="logo-text">
+          <span class="logo-name">AXIOMA</span>
+          <span class="logo-sub">Marketing &amp; Ecommerce</span>
+        </div>
+      </div>
+      <span class="cover-label">Propuesta Comercial</span>
+    </div>
+
+    <div class="cover-hero">
+      <div class="cover-kicker">Para Dealba — dealba.com.mx</div>
+      <div class="cover-title">
+        PRESENCIA<br>
+        DIGITAL<br>
+        <span>+ SEM</span>
+      </div>
+      <p class="cover-subtitle">
+        Rediseño web completo, Google Ads de alta demanda y estrategia de captación B2B industrial para una empresa de <strong style="color:var(--ax-white)">$7M USD</strong> que merece una presencia digital a su altura.
+      </p>
+    </div>
+
+    <div class="cover-bottom">
+      <div class="cover-meta">
+        <div class="meta-row">
+          <div class="meta-item">
+            <span class="meta-label">Preparado para</span>
+            <span class="meta-val">Grupo Dealba</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Preparado por</span>
+            <span class="meta-val">Team Axioma</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Fecha</span>
+            <span class="meta-val">Abril 2026</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Contacto</span>
+            <span class="meta-val">rutaads.shopify@gmail.com</span>
+          </div>
+        </div>
+      </div>
+      <div class="cover-badge">
+        Inversión total desde<br>
+        <span>$60,000 MXN</span>
+        <span style="font-size:11px;font-weight:500;opacity:.7">+ inversión en ads</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     DIAGNÓSTICO
+══════════════════════════════════ -->
+<div class="section">
+  <div class="container">
+    <div class="section-kicker">01 — Lo que encontramos</div>
+    <div class="section-title">DIAGNÓSTICO <span>REAL</span></div>
+    <p class="section-lead">Analizamos dealba.com.mx a fondo. Esto es lo que encontramos — sin filtros. Una empresa con 46 años, IATF 16949 y $7M USD en ventas anuales con una presencia digital que no refleja nada de eso.</p>
+  </div>
+
+  <div class="container" style="padding:0 32px">
+    <div class="diag-grid">
+      <div class="diag-card red" style="grid-column:1/-1">
+        <div class="diag-sev red">Crítico</div>
+        <div class="diag-title">Sitio de una sola página — arquitectura invisible para Google</div>
+        <div class="diag-desc">Todo el contenido vive en el home. Sin páginas de industrias, sin catálogo, sin capacidades técnicas, sin blog. Una empresa Tier 2 con IATF 16949, 3 sucursales y proceso vertical completo tiene exactamente la misma arquitectura web que una landing page de startup. Google no puede indexar lo que no existe.</div>
+      </div>
+      <div class="diag-card red">
+        <div class="diag-sev red">Crítico</div>
+        <div class="diag-title">Sin catálogo de productos</div>
+        <div class="diag-desc">No existe ningún catálogo de líneas estándar (JIS, SAE, DIN, ASME, ANSI). Un ingeniero de compras que quiere evaluar si Dealba puede surtir su pieza no tiene a dónde ir — sale y busca a un competidor.</div>
+      </div>
+      <div class="diag-card red">
+        <div class="diag-sev red">Crítico</div>
+        <div class="diag-title">Tienda con botones rotos</div>
+        <div class="diag-desc">"Empieza tu compra" y "Revisa tu orden" apuntan a páginas de WordPress eliminadas (?page_id=44, ?page_id=45). Cualquier cliente que intente comprar online recibe un error. La tienda existe pero no funciona.</div>
+      </div>
+      <div class="diag-card amber">
+        <div class="diag-sev amber">Importante</div>
+        <div class="diag-title">Sin página de capacidades técnicas</div>
+        <div class="diag-desc">Dealba tiene forja en frío + tratamiento térmico + galvanizado propios. Esa cadena completa es su diferenciador principal. No existe ni una sola página que lo explique técnicamente.</div>
+      </div>
+      <div class="diag-card amber">
+        <div class="diag-sev amber">Importante</div>
+        <div class="diag-title">Navegación de un solo enlace</div>
+        <div class="diag-desc">El menú solo tiene "Contacto". Sin Productos, Industrias, Capacidades, Certificaciones ni Nosotros. Un comprador que llega de Google no tiene estructura para navegar.</div>
+      </div>
+      <div class="diag-card amber">
+        <div class="diag-sev amber">Importante</div>
+        <div class="diag-title">Cero presencia B2B digital</div>
+        <div class="diag-desc">494 likes en Facebook para empresa de $7M USD. Sin LinkedIn verificado. El canal donde está el comprador OEM y Tier 1 no existe para Dealba.</div>
+      </div>
+      <div class="diag-card blue">
+        <div class="diag-sev blue">Atención</div>
+        <div class="diag-title">Sin fichas técnicas descargables</div>
+        <div class="diag-desc">El ingeniero de manufactura necesita tolerancias, materiales y normas en PDF para validar internamente. Hoy no hay ningún documento técnico disponible en el sitio.</div>
+      </div>
+      <div class="diag-card blue">
+        <div class="diag-sev blue">Atención</div>
+        <div class="diag-title">Sin contenido que genere tráfico orgánico</div>
+        <div class="diag-desc">"Tornillos DIN automotriz México", "sujetadores IATF 16949 Guanajuato", "forja en frío tornillos especiales" — búsquedas con intención de compra donde Dealba no aparece.</div>
+      </div>
+      <div class="diag-card green" style="grid-column:1/-1">
+        <div class="diag-sev green">Lo que sí funciona — a preservar</div>
+        <div class="diag-title">Credenciales reales y poderosas</div>
+        <div class="diag-desc">IATF 16949:2016 · ISO 9001 · ISO 14001 · ESR 6 años consecutivos · 46 años de historia · Proceso vertical completo · Planta en Ciudad Industrial Irapuato · 3 sucursales. La marca tiene sustancia. El problema no es la empresa — es que el sitio no comunica nada de eso de forma efectiva.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PROPUESTA / ALCANCE
+══════════════════════════════════ -->
+<div class="section section-alt">
+  <div class="container">
+    <div class="section-kicker">02 — Qué vamos a construir</div>
+    <div class="section-title">ALCANCE DE <span>TRABAJO</span></div>
+    <p class="section-lead">Dos servicios complementarios: presencia web industrial que convierte, y Google Ads que trae compradores de alta intención directo al formulario de cotización.</p>
+
+    <div class="alcance-list">
+
+      <!-- SERVICIO 1 -->
+      <div class="alcance-item">
+        <div class="alcance-num">01</div>
+        <div class="alcance-body">
+          <div class="alcance-title">Rediseño web completo — dealba.com.mx</div>
+          <div class="alcance-desc">Transformación de one-pager a sitio multi-página con arquitectura industrial B2B. WordPress optimizado con estructura de contenido pensada para el comprador OEM y el algoritmo de Google.</div>
+          <div class="alcance-tags">
+            <span class="tag">WordPress multi-página</span>
+            <span class="tag">Catálogo por norma JIS / SAE / DIN</span>
+            <span class="tag">Página de capacidades técnicas</span>
+            <span class="tag">Formulario de cotización con carga de plano</span>
+            <span class="tag">Fichas técnicas en PDF</span>
+            <span class="tag">Blog industrial SEO</span>
+            <span class="tag">Sección IATF 16949</span>
+            <span class="tag">3 sucursales integradas</span>
+            <span class="tag">100% responsivo</span>
+            <span class="tag">Tienda reparada</span>
+          </div>
+        </div>
+        <div class="alcance-price">
+          <div class="price-val">$50,000</div>
+          <div class="price-label">MXN · pago único</div>
+        </div>
+      </div>
+
+      <!-- SERVICIO 2 -->
+      <div class="alcance-item">
+        <div class="alcance-num">02</div>
+        <div class="alcance-body">
+          <div class="alcance-title">Servicio SEM — Google Ads gestión mensual</div>
+          <div class="alcance-desc">Gestión profesional de campañas de búsqueda, display y remarketing en Google. Estrategia de palabras clave por norma, industria y proceso. Optimización continua, reportes mensuales con datos reales y ajuste de puja basado en conversiones.</div>
+          <div class="alcance-tags">
+            <span class="tag">Configuración de campañas</span>
+            <span class="tag">Keywords por norma y proceso</span>
+            <span class="tag">Anuncios de búsqueda responsive</span>
+            <span class="tag">Remarketing industrial</span>
+            <span class="tag">Reporte mensual ejecutivo</span>
+            <span class="tag">Optimización continua</span>
+            <span class="tag">Google Analytics 4</span>
+            <span class="tag">Conversiones rastreadas</span>
+          </div>
+        </div>
+        <div class="alcance-price">
+          <div class="price-val">$10,000</div>
+          <div class="price-label">MXN / mes · gestión</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- INVERSIÓN TOTAL -->
+    <div class="inversion-block">
+      <div class="section-kicker" style="margin-bottom:8px">Estructura de inversión</div>
+      <div style="font-size:18px;font-weight:700;color:var(--ax-white)">Inversión total del proyecto</div>
+      <div class="inv-grid">
+        <div class="inv-cell">
+          <div class="inv-label">Sitio web</div>
+          <div class="inv-val">$50,000 <span>MXN</span></div>
+          <div class="inv-sub">Pago único — entrega en 2 semanas</div>
+        </div>
+        <div class="inv-cell">
+          <div class="inv-label">Gestión SEM mensual</div>
+          <div class="inv-val">$10,000 <span>MXN/mes</span></div>
+          <div class="inv-sub">Fee de agencia · sin contrato mínimo</div>
+        </div>
+        <div class="inv-cell">
+          <div class="inv-label">Inversión en pauta</div>
+          <div class="inv-val">$20k–$100k <span>MXN/mes</span></div>
+          <div class="inv-sub">Google Ads · recomendamos iniciar con $30K</div>
+        </div>
+      </div>
+      <div class="inv-note">
+        <strong style="color:var(--ax-white)">Nota sobre la inversión en pauta:</strong> El presupuesto de Google Ads (entre $20,000 y $100,000 MXN/mes) va directo a Google — Axioma no percibe comisión sobre la pauta. El fee de $10,000 MXN/mes cubre exclusivamente la gestión, optimización y reportería. Recomendamos arrancar con $30,000–$40,000 MXN/mes en pauta para generar datos suficientes en las primeras 6–8 semanas y escalar con base en resultados reales.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     ÁREAS DE OPORTUNIDAD SEM
+══════════════════════════════════ -->
+<div class="section">
+  <div class="container">
+    <div class="section-kicker">03 — Por qué Google Ads para Dealba</div>
+    <div class="section-title">OPORTUNIDADES <span>SEM</span></div>
+    <p class="section-lead">El comprador B2B industrial busca en Google antes de hacer cualquier contacto. Estas son las oportunidades de captura que existen hoy y que Dealba no está aprovechando.</p>
+
+    <div class="opp-grid">
+      <div class="opp-card">
+        <div class="opp-icon">◈</div>
+        <div class="opp-title">Búsquedas por norma con intención de compra</div>
+        <div class="opp-desc">"Tornillos SAE automotriz México", "sujetadores DIN Guanajuato", "pernos JIS IATF" — keywords de alta intención con volumen real y competencia baja. El comprador que busca esto está listo para cotizar.</div>
+        <div class="opp-badge">Alta intención · Competencia baja</div>
+      </div>
+      <div class="opp-card">
+        <div class="opp-icon">◈</div>
+        <div class="opp-title">Búsquedas por proceso técnico</div>
+        <div class="opp-desc">"Forja en frío tornillos especiales", "tratamiento térmico tornillería industrial", "galvanizado tornillos automotriz" — Dealba tiene el proceso. Nadie más lo está comunicando en ads.</div>
+        <div class="opp-badge">Diferenciador competitivo</div>
+      </div>
+      <div class="opp-card">
+        <div class="opp-icon">◈</div>
+        <div class="opp-title">Búsquedas por certificación</div>
+        <div class="opp-desc">"Proveedor IATF 16949 México", "tornillería certificada automotriz", "sujetadores OEM certificados" — el comprador de Tier 1 filtra proveedores por certificación antes de cualquier contacto.</div>
+        <div class="opp-badge">Filtro de calificación automático</div>
+      </div>
+      <div class="opp-card">
+        <div class="opp-icon">◈</div>
+        <div class="opp-title">Segmentación geográfica por sucursal</div>
+        <div class="opp-desc">Campañas diferenciadas por radio de entrega de cada sucursal — CDMX, Guadalajara e Irapuato — con mensajes específicos a industrias concentradas en cada región (corredor automotriz Bajío, maquiladora GDL, manufactura CDMX).</div>
+        <div class="opp-badge">3 mercados · 3 campañas</div>
+      </div>
+      <div class="opp-card">
+        <div class="opp-icon">◈</div>
+        <div class="opp-title">Remarketing a compradores industriales</div>
+        <div class="opp-desc">El comprador B2B visita el sitio, revisa capacidades y cierra el tab — el ciclo de decisión es de semanas, no minutos. El remarketing mantiene a Dealba presente durante todo ese periodo.</div>
+        <div class="opp-badge">Ciclo B2B largo</div>
+      </div>
+      <div class="opp-card">
+        <div class="opp-icon">◈</div>
+        <div class="opp-title">Display en medios industriales</div>
+        <div class="opp-desc">Banners en sitios de industria automotriz, portales de compras industriales y plataformas técnicas. Presencia de marca ante el comprador OEM en los espacios donde busca información técnica.</div>
+        <div class="opp-badge">Presencia de marca B2B</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     MAPA DEL SITIO
+══════════════════════════════════ -->
+<div class="section section-alt">
+  <div class="container">
+    <div class="section-kicker">04 — Arquitectura web propuesta</div>
+    <div class="section-title">LO QUE <span>CONSTRUIMOS</span></div>
+    <p class="section-lead">8 secciones/páginas estratégicas diseñadas para el comprador OEM. Cada una resuelve una objeción o responde una pregunta antes de que el ingeniero llame.</p>
+
+    <div class="sem-grid">
+      <div class="sem-card">
+        <div class="sem-title">Hero + Propuesta de valor</div>
+        <div class="sem-desc">IATF 16949 y proceso vertical como apertura. CTA doble: cotizar + catálogo. Imagen de planta real en operación.</div>
+      </div>
+      <div class="sem-card">
+        <div class="sem-title">Industrias (Automotriz · Eléctrica · Electrodoméstica)</div>
+        <div class="sem-desc">Páginas internas por sector con normas relevantes, capacidades aplicables y formulario específico.</div>
+      </div>
+      <div class="sem-card">
+        <div class="sem-title">Catálogo filtrable por norma</div>
+        <div class="sem-desc">JIS / SAE / DIN / ASME / ANSI / Make to Print. Cada producto con ficha técnica descargable en PDF.</div>
+      </div>
+      <div class="sem-card">
+        <div class="sem-title">Capacidades de manufactura</div>
+        <div class="sem-desc">Proceso ilustrado: forja en frío → tratamiento térmico → galvanizado → segundos procesos. Tabla de rangos y materiales.</div>
+      </div>
+      <div class="sem-card">
+        <div class="sem-title">Calidad y certificaciones</div>
+        <div class="sem-desc">IATF 16949 explicada para el comprador (PPAP, trazabilidad, planes de control). ISO 9001, ISO 14001, ESR.</div>
+      </div>
+      <div class="sem-card">
+        <div class="sem-title">Respaldo de marca</div>
+        <div class="sem-desc">46 años · $7M USD · 3 sucursales · 80 colaboradores · ESR 6 años · Metas 2030. Números grandes, no texto plano.</div>
+      </div>
+      <div class="sem-card">
+        <div class="sem-title">Blog técnico SEO</div>
+        <div class="sem-desc">Contenido por norma e industria. Captura orgánica de compradores técnicos que buscan información antes de cotizar.</div>
+      </div>
+      <div class="sem-card">
+        <div class="sem-title">Cotizador técnico</div>
+        <div class="sem-desc">Formulario con carga de plano técnico (PDF/JPG), consumo anual, Incoterm y precio meta. Las 3 sucursales con mapa.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     CRONOGRAMA
+══════════════════════════════════ -->
+<div class="section">
+  <div class="container">
+    <div class="section-kicker">05 — Tiempos de entrega</div>
+    <div class="section-title">PLAN DE <span>EJECUCIÓN</span></div>
+    <p class="section-lead">El sitio web se entrega en 2 semanas. Los ads arrancan en paralelo desde la semana 2, así que el primer tráfico de paga llega al sitio desde el día del lanzamiento.</p>
+
+    <div class="proceso-list">
+      <div class="proceso-item">
+        <div class="proceso-week">
+          <span class="week-label">SEMANA</span>
+          <span class="week-num">1</span>
+        </div>
+        <div class="proceso-content">
+          <div class="proceso-title">Kickoff, diagnóstico técnico y arquitectura</div>
+          <div class="proceso-desc">Reunión de alineación con el equipo Dealba. Accesos a WordPress y hosting. Definición del catálogo de productos, normas a incluir y contenido por industria. Wireframe de arquitectura multi-página aprobado.</div>
+          <div class="proceso-tags">
+            <span class="proceso-tag">Accesos WordPress</span>
+            <span class="proceso-tag">Inventario de contenido</span>
+            <span class="proceso-tag">Wireframe aprobado</span>
+          </div>
+        </div>
+      </div>
+      <div class="proceso-item">
+        <div class="proceso-week">
+          <span class="week-label">SEMANA</span>
+          <span class="week-num">2</span>
+        </div>
+        <div class="proceso-content">
+          <div class="proceso-title">Desarrollo del sitio + configuración de Google Ads</div>
+          <div class="proceso-desc">Construcción del sitio multi-página con identidad industrial. Catálogo, capacidades técnicas, sección IATF y formulario de cotización. En paralelo: configuración de cuenta Google Ads, estructura de campañas, keywords y anuncios para el lanzamiento.</div>
+          <div class="proceso-tags">
+            <span class="proceso-tag">Sitio en staging</span>
+            <span class="proceso-tag">Campañas configuradas</span>
+            <span class="proceso-tag">Google Analytics 4</span>
+          </div>
+        </div>
+      </div>
+      <div class="proceso-item">
+        <div class="proceso-week">
+          <span class="week-label">LAUNCH</span>
+          <span class="week-num">→</span>
+        </div>
+        <div class="proceso-content">
+          <div class="proceso-title">Lanzamiento del sitio + activación de ads</div>
+          <div class="proceso-desc">Revisión final con el equipo Dealba, correcciones y aprobación. Publicación del sitio en producción. Activación de campañas de Google Ads. Primer tráfico de paga al sitio nuevo desde el día 1 del lanzamiento.</div>
+          <div class="proceso-tags">
+            <span class="proceso-tag">Sitio publicado</span>
+            <span class="proceso-tag">Ads activos</span>
+            <span class="proceso-tag">Tracking verificado</span>
+          </div>
+        </div>
+      </div>
+      <div class="proceso-item">
+        <div class="proceso-week">
+          <span class="week-label">MES</span>
+          <span class="week-num">1+</span>
+        </div>
+        <div class="proceso-content">
+          <div class="proceso-title">Optimización continua y escalamiento</div>
+          <div class="proceso-desc">Optimización de campañas con datos reales de conversión. Reporte ejecutivo mensual con resultados, inversión y proyecciones. Ajuste de puja y segmentación según el rendimiento de las primeras semanas. Escala presupuesto cuando el costo por cotización sea rentable.</div>
+          <div class="proceso-tags">
+            <span class="proceso-tag">Reporte mensual</span>
+            <span class="proceso-tag">Optimización de bids</span>
+            <span class="proceso-tag">Escala con datos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     CASO DE ÉXITO
+══════════════════════════════════ -->
+<div class="section section-alt">
+  <div class="container">
+    <div class="section-kicker">06 — Resultados reales</div>
+    <div class="section-title">CASO DE <span>ÉXITO</span></div>
+    <p class="section-lead">No prometemos resultados sin datos. Esto es lo que hemos construido para un cliente real, con números extraídos directamente de Shopify Analytics.</p>
+
+    <div class="caso-block">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ax-gray);margin-bottom:4px">Cliente</div>
+      <div style="font-size:22px;font-weight:900;color:var(--ax-white)">Calzado Zully</div>
+      <div style="font-size:13px;color:var(--ax-gray);margin-top:4px">Tienda de calzado en León, Gto. — lanzada desde cero en mayo 2025</div>
+
+      <div class="caso-stats">
+        <div class="caso-stat">
+          <div class="caso-num">$8.37M</div>
+          <div class="caso-desc">MXN facturados en 11 meses de operación</div>
+        </div>
+        <div class="caso-stat">
+          <div class="caso-num">6,079</div>
+          <div class="caso-desc">pedidos procesados desde cero</div>
+        </div>
+        <div class="caso-stat">
+          <div class="caso-num">$4.6M</div>
+          <div class="caso-desc">MXN en un solo mes — diciembre 2025</div>
+        </div>
+        <div class="caso-stat">
+          <div class="caso-num">1.5%</div>
+          <div class="caso-desc">tasa de conversión constante (benchmark: 0.8%)</div>
+        </div>
+      </div>
+
+      <div style="font-size:12px;color:var(--ax-gray);margin-top:8px;margin-bottom:16px">
+        Estrategia: Shopify con CRO desde día uno · Meta Ads orientados a conversión · Recuperación de carrito por WhatsApp
+      </div>
+
+      <div class="caso-quote">
+        "El crecimiento no fue suerte — fue arquitectura. De 112 pedidos en junio a 3,276 pedidos en diciembre sin que el sistema se cayera."
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     POR QUÉ AXIOMA
+══════════════════════════════════ -->
+<div class="section">
+  <div class="container">
+    <div class="section-kicker">07 — Por qué Axioma</div>
+    <div class="section-title">DIAGNÓSTICO REAL,<br><span>RESULTADOS REALES</span></div>
+
+    <div class="sem-grid" style="margin-top:32px">
+      <div class="sem-card">
+        <div class="sem-title">Especializados en B2B industrial</div>
+        <div class="sem-desc">No somos una agencia genérica de redes sociales. Trabajamos con empresas de producto y manufactura en México. Entendemos al comprador B2B, sus tiempos y sus objeciones.</div>
+      </div>
+      <div class="sem-card">
+        <div class="sem-title">Misma ciudad — León, Guanajuato</div>
+        <div class="sem-desc">Irapuato está a 40 minutos de nuestra oficina en León. Podemos visitar la planta, documentar el proceso en video y coordinar directamente sin intermediarios remotos.</div>
+      </div>
+      <div class="sem-card">
+        <div class="sem-title">Diagnóstico antes de proponer</div>
+        <div class="sem-desc">Esta propuesta está basada en análisis real del sitio, del mercado y de las búsquedas de sus compradores. No vendemos plantillas — vendemos estrategia específica.</div>
+      </div>
+      <div class="sem-card">
+        <div class="sem-title">Equipo completo en casa</div>
+        <div class="sem-desc">Estrategia CRO, desarrollo WordPress, Google Ads, contenido y fotografía industrial — todo bajo el mismo techo. Sin subcontratistas que alarguen los tiempos.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     CIERRE
+══════════════════════════════════ -->
+<div class="cierre">
+  <div class="container">
+    <div class="section-kicker">08 — Siguiente paso</div>
+    <div class="section-title">UNA REUNIÓN<br><span>PARA ARRANCAR</span></div>
+    <div class="divider-blue"></div>
+    <p style="color:var(--ax-gray);max-width:520px;font-size:15px;line-height:1.7">
+      Revisamos juntos el diagnóstico del sitio actual, confirmamos el alcance del catálogo y los accesos a WordPress, y definimos la fecha de inicio. El sitio nuevo puede estar publicado en dos semanas — y los primeros compradores de Google llegan desde el día del lanzamiento.
+    </p>
+
+    <div style="margin-top:40px;display:flex;gap:32px;flex-wrap:wrap">
+      <div>
+        <div class="meta-label" style="margin-bottom:6px">Contacto directo</div>
+        <div style="font-size:16px;font-weight:700;color:var(--ax-white)">rutaads.shopify@gmail.com</div>
+      </div>
+      <div>
+        <div class="meta-label" style="margin-bottom:6px">Agencia</div>
+        <div style="font-size:16px;font-weight:700;color:var(--ax-white)">Axioma · León, Guanajuato</div>
+      </div>
+    </div>
+
+    <div style="margin-top:40px;padding:24px 32px;background:var(--ax-blue-dim);border:1px solid var(--ax-border-blue);display:inline-block">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--ax-gray);margin-bottom:12px">Resumen de inversión</div>
+      <div style="display:flex;gap:40px;flex-wrap:wrap">
+        <div>
+          <div style="font-size:28px;font-weight:900;color:var(--ax-white)">$50,000 <span style="font-size:14px;color:var(--ax-blue)">MXN</span></div>
+          <div style="font-size:11px;color:var(--ax-gray)">Sitio web · pago único</div>
+        </div>
+        <div>
+          <div style="font-size:28px;font-weight:900;color:var(--ax-white)">$10,000 <span style="font-size:14px;color:var(--ax-blue)">MXN/mes</span></div>
+          <div style="font-size:11px;color:var(--ax-gray)">Gestión SEM · fee mensual</div>
+        </div>
+        <div>
+          <div style="font-size:28px;font-weight:900;color:var(--ax-white)">$20k–$100k <span style="font-size:14px;color:var(--ax-blue)">MXN/mes</span></div>
+          <div style="font-size:11px;color:var(--ax-gray)">Inversión Google Ads · directo a Google</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:56px;display:flex;align-items:center;gap:16px">
+      <svg width="28" height="28" viewBox="0 0 36 36" fill="none"><polygon points="4,32 14,4 20,4 10,32" fill="#2F6BFF"/><polygon points="16,32 26,4 32,4 22,32" fill="#F9FAFF" opacity=".9"/><polygon points="8,20 28,20 30,26 6,26" fill="#F9FAFF" opacity=".55"/></svg>
+      <div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--ax-white)">TEAM AXIOMA</div>
+        <div style="font-size:11px;color:var(--ax-gray)">Marketing &amp; Ecommerce · León, Guanajuato · Abril 2026</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
